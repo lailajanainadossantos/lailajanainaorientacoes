@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assistente Clínico – Folhas de Orientação (Consultório)</title>
+  <title>Assistente Clínico – Folhas de Orientação (Consultório) v4.5</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header class="header no-print">
     <div>
       <h1 class="h-title">Assistente Clínico – Folhas de Orientação</h1>
-      <p class="h-sub">O que é • Orientações • Sinais de alarme • PDF A4 (1 página) • <b>Consultório</b></p>
+      <p class="h-sub">O que é • Orientações • Sinais de alerta • PDF A4 (1 página) • <b>Consultório</b></p>
     </div>
     <div>
       <button class="button" onclick="window.print()">Imprimir PDF</button>
@@ -40,7 +40,7 @@
           <input id="weight" type="number" min="2" step="0.1" value="70">
         </div>
         <div>
-          <label>Palavra‑chave</label>
+          <label>Palavra-chave</label>
           <input id="keyword" placeholder="dengue | geca | gripe | asma | drge | constipacao ...">
         </div>
       </div>
@@ -57,8 +57,8 @@
         <option value="constipacao">Constipação</option>
         <option value="hipertensao">Hipertensão (PA elevada)</option>
         <option value="cefaleia">Cefaleia / Enxaqueca</option>
+        <option value="epistaxe">Epistaxe (sangramento nasal)</option>
         <option value="hemorroidas">Hemorroidas</option>
-        <option value="epistaxe">Epistaxe</option>
         <option value="entorse">Entorse</option>
         <option value="abscesso">Abscesso cutâneo</option>
         <option value="otite">Otite média</option>
@@ -68,7 +68,7 @@
         <option value="queimaduras">Queimaduras leves</option>
         <option value="ansiedade_sono">Ansiedade • Higiene do sono</option>
         <option value="bronquiolite">Bronquiolite</option>
-        <option value="mao_pe_boca">Doença mão‑pé‑boca</option>
+        <option value="mao_pe_boca">Doença mão-pé-boca</option>
         <option value="dermatite_atopica">Dermatite atópica</option>
         <option value="varicela">Varicela (catapora)</option>
         <option value="sarampo">Sarampo</option>
@@ -83,29 +83,33 @@
     </div>
 
     <div class="card preview">
-      <h2 id="title">Pré‑visualização</h2>
+      <h2 id="title">Pré-visualização</h2>
       <div class="small">Folha educativa para impressão</div>
       <div id="leaflet" class="leaflet" style="margin-top:8px"></div>
       <div id="kpis" class="kpis" style="margin-top:8px"></div>
     </div>
   </section>
 
-  <!-- Página Imprimível A4 -->
+  <!-- Página Imprimível A4 (1 coluna, preenchimento total) -->
   <section class="print-page" id="printPage">
     <div class="print-head">
       <div>
         <h1 id="p_title">Título</h1>
         <div class="print-meta" id="p_meta"></div>
-        <div class="print-meta"><b>Profissional:</b> Dra. Laila Janaina dos Santos – CRM‑SC 38237</div>
+        <div class="print-meta"><b>Profissional:</b> Dra. Laila Janaina dos Santos – CRM-SC 38237</div>
       </div>
       <div class="no-print">
         <button class="button" onclick="window.print()">Imprimir PDF</button>
       </div>
     </div>
 
-    <div class="print-cols" id="p_cols"></div>
-    <div class="print-kpis" id="p_kpis"></div>
-    <div class="footer-note">Material educativo. Em sinais de alarme ou piora, buscar atendimento imediato.</div>
+    <div class="print-body" id="p_body">
+      <div class="print-block" id="pb_what"></div>
+      <div class="print-block" id="pb_how"></div>
+      <div class="print-block" id="pb_alarm"></div>
+      <div class="print-kpis" id="p_kpis"></div>
+    </div>
+    <div class="footer-note">Material educativo. Em sinais de alerta ou piora, buscar atendimento imediato.</div>
   </section>
 </div>
 
